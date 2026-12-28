@@ -114,6 +114,7 @@ section.on>*{animation-delay:0s!important;animation-duration:.8s;animation-timin
 section.on>.gift{animation-delay:0s,.8s!important;animation-duration:.8s,2s}
 body{min-height:100svh}section{min-height:92svh}
 </style>
+<style>.slide input:disabled{opacity:.45;cursor:default}</style>
 </head>
 <body>
 <section class="on">
@@ -122,7 +123,7 @@ body{min-height:100svh}section{min-height:92svh}
 <p class="quote">Something beautiful is waiting for you 🤍</p>
 <div class="count"><div><b id="cd">00</b>Days</div><div><b id="ch">00</b>Hours</div><div><b id="cm">00</b>Minutes</div><div><b id="cs">00</b>Seconds</div></div>
 <button id="unlock" data-next hidden>Open</button>
-<div class="slide"><span>Slide to open ›››</span><input id="slide" type="range" min="0" max="100" value="0" aria-label="Slide to open"></div>
+<div class="slide"><span>🔒 Wait until it’s time</span><input disabled id="slide" type="range" min="0" max="100" value="0" aria-label="Slide to open"></div>
 <style>
 .slide{position:relative;width:100%;max-width:300px;height:64px;border-radius:99px;background:#ffffff14;border:1px solid var(--soft);box-shadow:0 0 24px #ff3f8e55}
 .slide span{position:absolute;inset:0;display:grid;place-items:center;padding-left:40px;pointer-events:none}
@@ -136,7 +137,7 @@ body{min-height:100svh}section{min-height:92svh}
 const BDAY='2027-01-28T00:00:00';
 let end=new Date(BDAY).getTime(), taps=0;
 S[0].querySelector('h2').onclick=()=>{if(++taps===5)end=Date.now()};
-function count(){const s=Math.max(0,Math.ceil((end-Date.now())/1000));[['cd',s/86400],['ch',s/3600%24],['cm',s/60%60],['cs',s%60]].forEach(([id,v])=>$(id).textContent=String(v|0).padStart(2,'0'));if(s){setTimeout(count,250)}else{const u=$('unlock');u.disabled=false;u.className='';u.textContent='🎁 It’s time, open it'}}
+function count(){const s=Math.max(0,Math.ceil((end-Date.now())/1000));[['cd',s/86400],['ch',s/3600%24],['cm',s/60%60],['cs',s%60]].forEach(([id,v])=>$(id).textContent=String(v|0).padStart(2,'0'));if(s){setTimeout(count,250)}else{const u=$('unlock');u.disabled=false;u.className='';u.textContent='🎁 It’s time, open it';const k=$('slide');k.disabled=false;k.previousElementSibling.textContent='Slide to open ›››'}}
 count();
 const r=$('slide');
 r.oninput=()=>{r.previousElementSibling.style.opacity=1-r.value/60;if(r.value>=90&&!r.disabled){r.value=100;r.disabled=true;const sec=r.closest('section');sec.style.transition='opacity .8s ease .4s';sec.style.opacity=0;setTimeout(()=>{go();sec.style.cssText=''},1200)}};
